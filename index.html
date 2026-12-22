@@ -62,7 +62,7 @@
       "url": "https://www.brunokawakami.com",
       "image": "https://www.brunokawakami.com/foto_bruno.jpeg",
       "jobTitle": "CTO e Engenheiro de IA",
-      "description": "Bruno Kawakami — CTO e engenheiro de IA. Foi CTO e sócio da D4Sign de agosto de 2021 a 2025: conduziu a engenharia por três due diligences técnicas e pela aquisição de R$ 180 milhões pelo grupo Zucchetti, anunciada em outubro de 2024, e pela integração depois dela. Hoje é CTO e sócio da BF Holding e consultor de tecnologia da Faculdade São Leopoldo Mandic.",
+      "description": "Bruno Kawakami — CTO e engenheiro de IA. Foi CTO e sócio da D4Sign de agosto de 2021 a 2025: conduziu a engenharia por três due diligences técnicas e pela aquisição de R$ 180 milhões pelo grupo Zucchetti, anunciada em outubro de 2024, e pela integração depois dela. Hoje é CTO e sócio da BF Holding, onde começou como advisor em maio de 2024, e consultor de TI da Faculdade São Leopoldo Mandic, onde foi head de engenharia, dados e IA.",
       "worksFor": [
         { "@type": "Organization", "name": "BF Holding" },
         { "@type": "Organization", "name": "Faculdade São Leopoldo Mandic" }
@@ -74,14 +74,11 @@
     }
     </script>
 
-    <!-- CSS e bibliotecas -->
+    <!-- Fontes e CSS. A fonte de pixel é a Geist Pixel (licença OFL, em /fontes). -->
+    <link rel="preload" href="fontes/geist-pixel-square.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="main.css" />
 
     <!-- Marca o documento como "JS ativo" antes da primeira pintura: os reveals de
@@ -92,10 +89,18 @@
 <body>
     <a class="skip-link" href="#sobre">Pular para o conteúdo</a>
 
-    <!-- Navbar -->
-    <nav class="site-nav" id="site-nav">
+    <!-- Navegação -->
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
         <div class="nav-inner">
-            <a class="nav-logo mono" href="#home">BK<span class="nav-logo-cursor">_</span></a>
+            <a class="nav-logo" href="#home">
+                <!-- três traços: o "rio" (川) de Kawakami -->
+                <svg class="nav-mark" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M1 1h2v6H1zM0 7h2v3H0z" />
+                    <path d="M5 2h2v6H5z" />
+                    <path d="M9 0h2v11H9z" />
+                </svg>
+                <span>Bruno Kawakami</span>
+            </a>
 
             <button class="nav-toggle" type="button" id="nav-toggle" aria-controls="nav-menu" aria-expanded="false"
                 aria-label="Abrir menu">
@@ -103,12 +108,15 @@
             </button>
 
             <ul class="nav-menu" id="nav-menu">
-                <li><a class="nav-link" href="#sobre"><span class="nav-index mono">01</span>Sobre</a></li>
-                <li><a class="nav-link" href="#d4sign"><span class="nav-index mono">02</span>D4Sign</a></li>
-                <li><a class="nav-link" href="#jornada"><span class="nav-index mono">03</span>Trajetória</a></li>
-                <li><a class="nav-link" href="#imprensa"><span class="nav-index mono">04</span>Imprensa</a></li>
-                <li><a class="nav-link" href="#projetos"><span class="nav-index mono">05</span>Projetos</a></li>
-                <li><a class="nav-link" href="#contato"><span class="nav-index mono">06</span>Contato</a></li>
+                <li><a class="nav-link" href="#sobre">Sobre</a></li>
+                <li><a class="nav-link" href="#d4sign">D4Sign</a></li>
+                <li><a class="nav-link" href="#jornada">Trajetória</a></li>
+                <li><a class="nav-link" href="#imprensa">Imprensa</a></li>
+                <li><a class="nav-link" href="#projetos">Projetos</a></li>
+                <li><a class="nav-link" href="#contato">Contato</a></li>
+                <li class="nav-lamps" hidden>
+                    <a href="#mapa" id="nav-lamps" aria-label="Lanternas acesas no mapa"><i></i><i></i><i></i><i></i><i></i><i></i></a>
+                </li>
                 <li class="nav-lang">
                     <div id="google_translate_element"></div>
                 </li>
@@ -117,15 +125,17 @@
         <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
     </nav>
 
+    <main>
     <!-- Hero -->
     <section class="hero-section" id="home">
         <canvas id="flow-canvas" aria-hidden="true"></canvas>
+        <div class="hero-tint" aria-hidden="true"></div>
         <div class="hero-overlay" aria-hidden="true"></div>
 
         <div class="hero-content">
-            <div class="hero-badge" data-reveal>
+            <div class="hero-badge px" data-reveal>
                 <span class="hero-badge-dot" aria-hidden="true"></span>
-                <span class="mono">CTO e Engenheiro de IA</span>
+                <span>CTO e Engenheiro de IA</span>
             </div>
             <h1 class="hero-title" data-reveal>Engenharia que aguenta escala, auditoria e aquisição.</h1>
             <p class="hero-subtitle" data-reveal>
@@ -135,14 +145,20 @@
             </p>
             <div class="hero-actions" data-reveal>
                 <a href="#contato" class="btn btn--solid" data-magnetic>Vamos conversar</a>
-                <a href="#d4sign" class="btn" data-magnetic>Ver o caso D4Sign <i class="fas fa-arrow-down"
-                        aria-hidden="true"></i></a>
+                <a href="#d4sign" class="btn" data-magnetic>Ver o caso D4Sign <span class="seta px" aria-hidden="true">↓</span></a>
             </div>
         </div>
 
-        <div class="hero-bar mono">
+        <div class="hero-bar px">
+            <!-- O Bruno de 8 bits passeia na beirada do hero e leva ao mapa -->
+            <div class="hero-stage" id="hero-stage" hidden>
+                <a class="hero-buddy" href="#mapa" aria-label="Ir para o mapa jogável da trajetória">
+                    <span class="hero-balloon px" aria-hidden="true">Rio acima?</span>
+                    <canvas width="40" height="40" aria-hidden="true"></canvas>
+                </a>
+            </div>
             <div class="hero-bar-left">
-                <span class="hero-coords">SÃO PAULO — BR · 23°33′S 46°38′W</span>
+                <span class="hero-coords">São Paulo, 23°33′S 46°38′W</span>
                 <span class="hero-clock" id="hero-clock"></span>
             </div>
             <a class="hero-scroll" href="#sobre">Role <span aria-hidden="true">↓</span></a>
@@ -153,7 +169,7 @@
     <section class="proof-band" aria-label="Onde construí e na imprensa">
         <div class="container proof-band-inner">
             <div class="proof-row" data-reveal>
-                <span class="proof-label mono">// Onde construí</span>
+                <span class="proof-label px">Onde construí</span>
                 <ul class="proof-list">
                     <li>D4Sign</li>
                     <li>BF Holding</li>
@@ -164,7 +180,7 @@
                 </ul>
             </div>
             <div class="proof-row" data-reveal>
-                <span class="proof-label mono">// Na imprensa</span>
+                <span class="proof-label px">Na imprensa</span>
                 <ul class="proof-list">
                     <li>Forbes Brasil</li>
                     <li>CNN Brasil</li>
@@ -176,25 +192,25 @@
         </div>
     </section>
 
-    <!-- 01. Sobre -->
+    <!-- Sobre -->
     <section class="section" id="sobre">
         <div class="container">
+            <h2 class="section-title section-title--xl" data-reveal>Uma carreira em sistemas onde errar custa caro</h2>
+
             <div class="about-layout">
-                <figure class="figure-plate" data-reveal>
-                    <div class="frame">
-                        <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
-                        <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
-                        <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
-                        <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
-                        <img src="foto_bruno.jpeg" alt="Bruno Kawakami" class="plate-img" loading="lazy" />
+                <figure class="portrait" data-reveal>
+                    <div class="portrait-frame" id="retrato">
+                        <img src="foto_bruno.jpeg" alt="Bruno Kawakami, de braços cruzados e camiseta preta"
+                            class="portrait-img" width="864" height="1184" loading="lazy" />
                     </div>
-                    <figcaption class="figure-caption mono">FIG.01 — BRUNO KAWAKAMI · SÃO PAULO</figcaption>
+                    <figcaption class="portrait-caption px">
+                        <span>Bruno Kawakami, São Paulo</span>
+                        <span class="portrait-hint" aria-hidden="true"></span>
+                    </figcaption>
                 </figure>
 
-                <div class="about-text" data-reveal>
-                    <div class="section-badge mono">// 01 — SOBRE</div>
-                    <h2 class="section-title">Uma carreira em sistemas onde errar custa caro</h2>
-                    <div class="prose">
+                <div class="about-text">
+                    <div class="prose" data-reveal>
                         <p>
                             São mais de dez anos em engenharia de software, quase sempre em lugares onde falha
                             não é só bug: <strong>dado de paciente</strong> no Grupo DASA e no dr.consulta,
@@ -205,127 +221,137 @@
                         <p>
                             Fiz o caminho inteiro: líder técnico, arquiteto de soluções global, head de arquitetura
                             e CISO, até CTO e sócio. Por isso, quando decido arquitetura, penso no que ela custa em
-                            operação, em segurança — e na mesa de quem um dia vai auditar a empresa.
+                            operação, em segurança e na mesa de quem um dia vai auditar a empresa.
                         </p>
                         <p>
-                            Hoje sou CTO e sócio da BF&nbsp;Holding e consultor de tecnologia da Faculdade São
-                            Leopoldo Mandic. Gosto de construir
-                            <strong>produto de verdade</strong>: sistema que aguenta escala, time que funciona e
-                            decisão técnica que se sustenta depois que o hype passa.
+                            Hoje sou CTO e sócio da BF&nbsp;Holding, onde entrei como advisor em 2024. Também sou
+                            consultor de TI da Faculdade São Leopoldo Mandic, depois de um ano como head de
+                            engenharia, dados e IA. Gosto de construir <strong>produto de verdade</strong>: sistema
+                            que aguenta escala, time que funciona e decisão técnica que se sustenta depois que o
+                            hype passa.
                         </p>
                     </div>
-                    <p class="about-aside mono">
-                        <span class="about-aside-label">// Fora do trabalho</span>
-                        Música clássica e violino · IoT e automação · Psicologia da tecnologia ·
-                        <button type="button" class="zelda-summon" data-zelda-summon="Você encontrou um segredo!">Fã
-                            de The Legend of Zelda<svg class="zelda-summon-tri" viewBox="0 0 20 17.32"
-                                aria-hidden="true">
-                                <path d="M10 0 15 8.66H5zM5 8.66 10 17.32H0zM15 8.66 20 17.32H10z" />
-                            </svg></button>
-                    </p>
+
+                    <div class="pack" data-reveal>
+                        <h3 class="pack-title px">Na mochila, fora do trabalho</h3>
+                        <div class="pack-slots" id="mochila">
+                            <button type="button" class="pack-slot" data-item="violino">
+                                <canvas data-icone="violino" aria-hidden="true"></canvas>
+                                <span>Violino e música clássica</span>
+                            </button>
+                            <button type="button" class="pack-slot" data-item="lampada" aria-pressed="false">
+                                <canvas data-icone="lampada" aria-hidden="true"></canvas>
+                                <span>IoT e automação</span>
+                            </button>
+                            <button type="button" class="pack-slot" data-item="olho">
+                                <canvas data-icone="olho" aria-hidden="true"></canvas>
+                                <span>Psicologia da tecnologia</span>
+                            </button>
+                            <button type="button" class="pack-slot" data-item="cartucho"
+                                data-zelda-summon="Você encontrou um segredo!">
+                                <canvas data-icone="cartucho" aria-hidden="true"></canvas>
+                                <span>The Legend of Zelda</span>
+                            </button>
+                        </div>
+                        <p class="pack-talk" id="mochila-fala" role="status">Toque em um item para usar.</p>
+                    </div>
                 </div>
             </div>
 
-            <div class="sub-header" data-reveal>
-                <h3 class="sub-title">O que eu faço bem — e onde dá para conferir</h3>
-            </div>
+            <h3 class="sub-title" data-reveal>O que eu faço bem, e onde dá para conferir</h3>
 
-            <div class="cap-grid">
-                <a class="cap-card" href="#d4sign" data-reveal>
-                    <span class="cap-index mono">01</span>
+            <div class="cap-list">
+                <a class="cap-row" href="#d4sign" data-reveal>
                     <h4>Escala que passa em auditoria</h4>
                     <p>
                         Na D4Sign, a base de clientes dobrou, a arquitetura chegou a 400 mil assinaturas por dia
                         e a engenharia passou por três due diligences antes da aquisição.
                     </p>
-                    <span class="cap-proof mono">Caso D4Sign <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+                    <span class="cap-proof px">Caso D4Sign <span class="seta" aria-hidden="true">↓</span></span>
                 </a>
 
-                <a class="cap-card" href="#d4sign-ia" data-reveal>
-                    <span class="cap-index mono">02</span>
+                <a class="cap-row" href="#d4sign-ia" data-reveal>
                     <h4>IA em produto, não em slide</h4>
                     <p>
                         Big data, resumo automático de contratos e geração de dashboards na D4Sign. Depois, dados
                         e IA aplicados à formação médica e odontológica na Mandic.
                     </p>
-                    <span class="cap-proof mono">Módulos de IA <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+                    <span class="cap-proof px">Módulos de IA <span class="seta" aria-hidden="true">↓</span></span>
                 </a>
 
-                <a class="cap-card" href="#jornada" data-reveal>
-                    <span class="cap-index mono">03</span>
+                <a class="cap-row" href="#drconsulta" data-reveal>
                     <h4>Segurança com dado sensível</h4>
                     <p>
                         Como head de arquitetura e CISO do dr.consulta, estruturei o programa de segurança da
                         informação, com proteção de dados de milhões de pacientes.
                     </p>
-                    <span class="cap-proof mono">Trajetória <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+                    <span class="cap-proof px">dr.consulta <span class="seta" aria-hidden="true">↓</span></span>
                 </a>
 
-                <a class="cap-card" href="#jornada" data-reveal>
-                    <span class="cap-index mono">04</span>
+                <a class="cap-row" href="#bf" data-reveal>
                     <h4>Infraestrutura financeira</h4>
                     <p>
                         Na BF Holding, onde hoje sou CTO, fundamos fintechs para mais de 20 empresas, com mais
                         de R$&nbsp;5&nbsp;bilhões transacionados. Antes, integrações de pagamento e benefícios na Sodexo.
                     </p>
-                    <span class="cap-proof mono">Trajetória <i class="fas fa-arrow-down" aria-hidden="true"></i></span>
+                    <span class="cap-proof px">BF Holding <span class="seta" aria-hidden="true">↓</span></span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 02. Caso D4Sign -->
-    <section class="section section--alt" id="d4sign">
+    <!-- Caso D4Sign -->
+    <section class="section section--paper" id="d4sign">
         <div class="container">
-            <div class="section-header" data-reveal>
-                <div>
-                    <div class="section-badge mono">// 02 — CASO D4SIGN · 2021–2025</div>
-                    <h2 class="section-title">Da escala à aquisição</h2>
-                </div>
-                <p class="section-subtitle">
+            <div class="section-header">
+                <h2 class="section-title" data-reveal>Da escala à aquisição</h2>
+                <p class="section-subtitle" data-reveal>
                     Fui CTO e sócio da plataforma brasileira de assinatura digital de agosto de 2021 a 2025. Em
-                    outubro de 2024, o grupo italiano Zucchetti anunciou a compra por R$ 180 milhões —
+                    outubro de 2024, o grupo italiano Zucchetti anunciou a compra por R$ 180 milhões,
                     <a href="https://exame.com/negocios/multinacional-italiana-faz-sua-maior-aquisicao-no-brasil-r-180-milhoes-por-assinaturas-digitais/"
                         target="_blank" rel="noopener">a maior aquisição do grupo no Brasil, segundo a Exame</a>.
                 </p>
             </div>
 
-            <div class="stats-grid">
-                <div class="stat-cell stat-cell--wide" data-reveal>
-                    <div class="stat-index mono">DAT/01</div>
-                    <div class="stat-value" data-countup>R$ 180M</div>
-                    <div class="stat-title">Aquisição pelo grupo Zucchetti</div>
-                    <p class="stat-label">Anunciada em outubro de 2024. Conduzi a engenharia antes, durante e depois
-                        do negócio.</p>
-                    <a class="stat-source mono" href="https://exame.com/negocios/multinacional-italiana-faz-sua-maior-aquisicao-no-brasil-r-180-milhoes-por-assinaturas-digitais/"
-                        target="_blank" rel="noopener">Fonte: Exame ↗</a>
-                </div>
-                <div class="stat-cell" data-reveal>
-                    <div class="stat-index mono">DAT/02</div>
-                    <div class="stat-value" data-countup>2x</div>
-                    <div class="stat-title">Base de clientes</div>
-                    <p class="stat-label">Crescimento na minha gestão — cerca de 35 mil clientes ativos na aquisição.
+            <div class="deal" data-reveal>
+                <div class="deal-value px" data-countup>R$ 180 milhões</div>
+                <div class="deal-text">
+                    <p>
+                        <strong>Aquisição pelo grupo Zucchetti.</strong> Anunciada em outubro de 2024. Conduzi a
+                        engenharia antes, durante e depois do negócio.
                     </p>
-                    <a class="stat-source mono" href="https://exame.com/negocios/multinacional-italiana-faz-sua-maior-aquisicao-no-brasil-r-180-milhoes-por-assinaturas-digitais/"
-                        target="_blank" rel="noopener">Fonte: Exame ↗</a>
+                    <a class="source" href="https://exame.com/negocios/multinacional-italiana-faz-sua-maior-aquisicao-no-brasil-r-180-milhoes-por-assinaturas-digitais/"
+                        target="_blank" rel="noopener">Fonte: Exame <span class="px" aria-hidden="true">↗</span></a>
                 </div>
-                <div class="stat-cell" data-reveal>
-                    <div class="stat-index mono">DAT/03</div>
-                    <div class="stat-value" data-countup>400 mil</div>
-                    <div class="stat-title">Assinaturas por dia</div>
-                    <p class="stat-label">Capacidade da arquitetura da plataforma que liderei.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat" data-reveal>
+                    <canvas class="tela" data-tela="clientes" aria-hidden="true"></canvas>
+                    <div class="stat-value px">2x</div>
+                    <h3 class="stat-title">Base de clientes</h3>
+                    <p>Crescimento na minha gestão: cerca de 35 mil clientes ativos na aquisição.</p>
+                    <a class="source" href="https://exame.com/negocios/multinacional-italiana-faz-sua-maior-aquisicao-no-brasil-r-180-milhoes-por-assinaturas-digitais/"
+                        target="_blank" rel="noopener">Fonte: Exame <span class="px" aria-hidden="true">↗</span></a>
                 </div>
-                <div class="stat-cell" data-reveal>
-                    <div class="stat-index mono">DAT/04</div>
-                    <div class="stat-value" data-countup>3</div>
-                    <div class="stat-title">Due diligences técnicas</div>
-                    <p class="stat-label">A engenharia auditada por três compradores distintos antes da aquisição.</p>
+                <div class="stat" data-reveal>
+                    <canvas class="tela" data-tela="assinaturas" aria-hidden="true"></canvas>
+                    <div class="stat-value px" data-countup>400 mil</div>
+                    <h3 class="stat-title">Assinaturas por dia</h3>
+                    <p>Capacidade da arquitetura da plataforma que liderei. Nesse ritmo, seriam
+                        <span class="stat-live px" id="contador-assinaturas">0</span> desde que você abriu esta página.</p>
                 </div>
-                <div class="stat-cell" data-reveal>
-                    <div class="stat-index mono">DAT/05</div>
-                    <div class="stat-value" data-countup>30</div>
-                    <div class="stat-title">Pessoas na engenharia</div>
-                    <p class="stat-label">O time que sustentava esse volume.</p>
+                <div class="stat" data-reveal>
+                    <canvas class="tela" data-tela="portoes" aria-hidden="true"></canvas>
+                    <div class="stat-value px">3</div>
+                    <h3 class="stat-title">Due diligences técnicas</h3>
+                    <p>A engenharia auditada por três compradores distintos antes da aquisição.</p>
+                </div>
+                <div class="stat" data-reveal>
+                    <canvas class="tela" data-tela="time" aria-hidden="true"></canvas>
+                    <div class="stat-value px" data-countup>30</div>
+                    <h3 class="stat-title">Pessoas na engenharia</h3>
+                    <p>O time que sustentava esse volume.</p>
                 </div>
             </div>
 
@@ -343,19 +369,17 @@
                 quantos clientes usavam, volume processado e se é modelo próprio ou API.
                 Enquanto não houver número com lastro, o texto fica como está.
             -->
-            <div class="projects-grid">
-                <article class="project-card" data-reveal>
-                    <span class="project-index mono" aria-hidden="true">IA/01</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-database"></i></span>
+            <div class="modules">
+                <article class="module" data-reveal>
+                    <canvas class="tela" data-tela="dados" aria-hidden="true"></canvas>
                     <h4>Big data</h4>
                     <p>
-                        A base analítica da plataforma — os dados que sustentam os outros dois módulos.
+                        A base analítica da plataforma: os dados que sustentam os outros dois módulos.
                     </p>
                 </article>
 
-                <article class="project-card" data-reveal>
-                    <span class="project-index mono" aria-hidden="true">IA/02</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-file-contract"></i></span>
+                <article class="module" data-reveal>
+                    <canvas class="tela" data-tela="resumo" aria-hidden="true"></canvas>
                     <h4>Resumo automático de contratos</h4>
                     <p>
                         Resume os pontos principais do documento antes da assinatura. É o módulo que a Exame
@@ -364,9 +388,8 @@
                     </p>
                 </article>
 
-                <article class="project-card" data-reveal>
-                    <span class="project-index mono" aria-hidden="true">IA/03</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-chart-line"></i></span>
+                <article class="module" data-reveal>
+                    <canvas class="tela" data-tela="painel" aria-hidden="true"></canvas>
                     <h4>Geração de dashboards</h4>
                     <p>
                         Painéis gerados a partir dos dados da plataforma, para leitura de uso e de operação.
@@ -374,322 +397,336 @@
                 </article>
             </div>
 
-            <blockquote class="closing-note" data-reveal>
-                <span class="closing-label mono">// Depois do closing</span>
-                <p>
-                    Em aquisição, a maior parte do time costuma sair no closing.
-                    <span>Eu fiquei até 2025, conduzindo a integração da engenharia.</span>
-                </p>
-            </blockquote>
+            <p class="closing-note" data-reveal>
+                Em aquisição, a maior parte do time costuma sair no closing.
+                <strong>Eu fiquei até 2025, conduzindo a integração da engenharia.</strong>
+            </p>
         </div>
     </section>
 
-    <!-- 03. Trajetória -->
-    <section class="section" id="jornada">
+    <!-- Trajetória: o mapa -->
+    <section class="section section--map" id="jornada">
         <div class="container">
-            <div class="section-header" data-reveal>
-                <div>
-                    <div class="section-badge mono">// 03 — TRAJETÓRIA</div>
-                    <h2 class="section-title">De líder técnico a CTO e sócio</h2>
-                </div>
-                <p class="section-subtitle">
-                    Saúde, pagamentos, assinatura digital, fintech e educação. Setores diferentes, o mesmo tipo de
-                    problema: sistema em que errar custa caro.
+            <div class="section-header">
+                <h2 class="section-title" data-reveal>Rio acima, de líder técnico a CTO e sócio</h2>
+                <p class="section-subtitle" data-reveal>
+                    Kawakami quer dizer “rio acima” em japonês. Aqui a foz é 2018 e a nascente é hoje. Role a página
+                    e eu vou andando, ou assuma o controle e acenda as seis lanternas.
                 </p>
             </div>
 
-            <div class="timeline">
-                <div class="timeline-row" data-reveal>
-                    <div class="timeline-date mono">Jan/2025 — Atual</div>
-                    <div class="timeline-body">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <h4 class="timeline-title">BF Holding <span class="timeline-role">CTO &amp; Sócio</span></h4>
-                        <p class="timeline-tags mono">Fintech · Infraestrutura financeira</p>
-                        <p class="timeline-description">
-                            Entrei como sócio e executivo em 2025 e, desde janeiro de 2026, sou o CTO. Fundamos
-                            fintechs para empresas que querem se “fintechizar”: mais de 20 empresas e mais de
-                            R$&nbsp;5&nbsp;bilhões transacionados na nossa infraestrutura.
-                        </p>
+            <div class="journey">
+                <div class="mapa-col">
+                    <div class="mapa" id="mapa" role="group" tabindex="0"
+                        aria-label="Rio Acima, mapa jogável da trajetória. Setas andam, espaço toca o violino. O mesmo conteúdo está na lista ao lado."
+                        data-ajuda="Use as setas ou clique no mapa para andar. Espaço toca o violino."
+                        data-ajuda-toque="Toque no mapa para andar. O botão toca o violino.">
+                        <canvas aria-hidden="true"></canvas>
+                        <div class="mapa-topo px">
+                            <span class="mapa-placar" role="img" aria-label="0 de 6 lanternas acesas"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                            <button type="button" class="mapa-zera" hidden>Recomeçar</button>
+                            <button type="button" class="mapa-som" aria-pressed="true" aria-label="Desligar o som">
+                                <svg viewBox="0 0 13 11" shape-rendering="crispEdges" aria-hidden="true">
+                                    <path d="M0 3h3v5H0zM3 2h1v7H3zM4 1h1v9H4zM5 0h1v11H5z" />
+                                    <path class="onda" d="M8 3h1v5H8zM10 1h1v2h-1zM11 3h1v5h-1zM10 8h1v2h-1z" />
+                                    <path class="mudo" d="M8 3h1v1H8zM9 4h1v1H9zM10 5h1v1h-1zM11 4h1v1h-1zM12 3h1v1h-1zM9 6h1v1H9zM8 7h1v1H8zM11 6h1v1h-1zM12 7h1v1h-1z" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="mapa-base notranslate" translate="no">
+                            <div class="mapa-fala px" aria-hidden="true"><b></b><span class="dito"></span><span class="resto"></span></div>
+                            <button type="button" class="mapa-tocar px"><span>Tocar violino</span></button>
+                        </div>
+                        <div class="mapa-vivo sr-only" role="status"></div>
                     </div>
                 </div>
 
-                <div class="timeline-row" data-reveal>
-                    <div class="timeline-date mono">Fev/2025 — Atual</div>
-                    <div class="timeline-body">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <h4 class="timeline-title">Faculdade São Leopoldo Mandic <span class="timeline-role">Consultor de
-                                TI</span></h4>
-                        <p class="timeline-tags mono">Educação médica · Dados · IA</p>
-                        <p class="timeline-description">
-                            De fevereiro de 2025 a janeiro de 2026, fui head de engenharia, dados e IA, com
-                            plataformas de aprendizado e ferramentas de apoio à formação médica e odontológica.
-                            Desde então, sigo como consultor de TI.
-                        </p>
-                    </div>
-                </div>
+                <!-- As etapas seguem o LinkedIn: empresa, período total e cada cargo com as próprias datas -->
+                <ol class="stops" id="paradas">
+                    <li class="stop" id="bf" data-parada="bf">
+                        <header class="stop-head">
+                            <button type="button" class="stop-lamp" aria-label="Ir até a BF Holding no mapa"></button>
+                            <h3>BF Holding</h3>
+                            <p class="stop-when px"><time datetime="2024-05">mai/2024</time> – atual <span class="dur" data-de="2024-05">2 anos e 8 meses</span></p>
+                            <p class="stop-what">Fintech e infraestrutura financeira</p>
+                        </header>
+                        <ol class="roles">
+                            <li class="role role--now">
+                                <h4>CTO e sócio</h4>
+                                <p class="role-when px"><time datetime="2026-01">jan/2026</time> – atual <span class="dur" data-de="2026-01">1 ano</span> <span class="onde">Remoto</span></p>
+                                <p>Respondo pela tecnologia das fintechs que fundamos: são mais de 20 empresas e mais de
+                                    R$&nbsp;5&nbsp;bilhões transacionados na nossa infraestrutura.</p>
+                            </li>
+                            <li class="role role--now">
+                                <h4>Sócio e executivo</h4>
+                                <p class="role-when px"><time datetime="2025-01">jan/2025</time> – atual <span class="dur" data-de="2025-01">2 anos</span> <span class="onde">Brasil</span></p>
+                                <p>Entrei na sociedade. Fundamos fintechs para empresas que querem se “fintechizar”.</p>
+                            </li>
+                            <li class="role">
+                                <h4>Advisor independente</h4>
+                                <p class="role-when px"><time datetime="2024-05">mai/2024</time> – <time datetime="2025-01">jan/2025</time> <span class="dur" data-de="2024-05" data-ate="2025-01">9 meses</span></p>
+                                <p>Foi por aqui que eu cheguei: nove meses como advisor antes de virar sócio.</p>
+                            </li>
+                        </ol>
+                    </li>
 
-                <div class="timeline-row timeline-row--key" data-reveal>
-                    <div class="timeline-date mono">Ago/2021 — 2025</div>
-                    <div class="timeline-body">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <h4 class="timeline-title">D4Sign <span class="timeline-role">CTO &amp; Sócio</span></h4>
-                        <p class="timeline-tags mono">Assinatura digital · IA · Aquisição</p>
-                        <p class="timeline-description">
-                            Entrei como CTO e me tornei sócio. Liderei arquitetura, segurança e os módulos de IA
-                            da plataforma, atravessei três due diligences técnicas e, depois da aquisição pela
-                            Zucchetti, fiquei até 2025 conduzindo a integração da engenharia.
-                        </p>
-                    </div>
-                </div>
+                    <li class="stop" id="mandic" data-parada="mandic">
+                        <header class="stop-head">
+                            <button type="button" class="stop-lamp" aria-label="Ir até a São Leopoldo Mandic no mapa"></button>
+                            <h3>Faculdade São Leopoldo Mandic</h3>
+                            <p class="stop-when px"><time datetime="2025-02">fev/2025</time> – atual <span class="dur" data-de="2025-02">1 ano e 11 meses</span></p>
+                            <p class="stop-what">Educação médica e odontológica</p>
+                        </header>
+                        <ol class="roles">
+                            <li class="role role--now">
+                                <h4>Consultor de TI</h4>
+                                <p class="role-when px"><time datetime="2026-01">jan/2026</time> – atual <span class="dur" data-de="2026-01">1 ano</span></p>
+                                <p>Depois de um ano à frente da área, sigo com a instituição como consultor.</p>
+                            </li>
+                            <li class="role">
+                                <h4>Head de Engenharia, Dados e IA</h4>
+                                <p class="role-when px"><time datetime="2025-02">fev/2025</time> – <time datetime="2026-01">jan/2026</time> <span class="dur" data-de="2025-02" data-ate="2026-01">1 ano</span></p>
+                                <p>Plataformas de aprendizado e ferramentas de apoio à formação médica e odontológica.</p>
+                            </li>
+                        </ol>
+                    </li>
 
-                <div class="timeline-row" data-reveal>
-                    <div class="timeline-date mono">2020 — 2021</div>
-                    <div class="timeline-body">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <h4 class="timeline-title">dr.consulta <span class="timeline-role">Head de Arquitetura &amp;
-                                CISO</span></h4>
-                        <p class="timeline-tags mono">Saúde · Segurança da informação</p>
-                        <p class="timeline-description">
-                            Estruturei o programa de segurança da informação, com proteção de dados de milhões
-                            de pacientes.
-                        </p>
-                    </div>
-                </div>
+                    <li class="stop" id="d4" data-parada="d4sign">
+                        <header class="stop-head">
+                            <button type="button" class="stop-lamp" aria-label="Ir até a D4Sign no mapa"></button>
+                            <h3>D4Sign</h3>
+                            <p class="stop-when px"><time datetime="2021-08">ago/2021</time> – <time datetime="2025">2025</time></p>
+                            <p class="stop-what">Assinatura digital, IA e aquisição</p>
+                        </header>
+                        <ol class="roles">
+                            <li class="role">
+                                <h4>CTO e sócio</h4>
+                                <p>Entrei como CTO e me tornei sócio. Liderei arquitetura, segurança e os módulos de IA da
+                                    plataforma e atravessei três due diligences técnicas. Depois da aquisição pela
+                                    Zucchetti, fiquei até 2025 conduzindo a integração da engenharia.</p>
+                                <a class="role-link" href="#d4sign">Ver o caso completo <span class="px" aria-hidden="true">↑</span></a>
+                            </li>
+                        </ol>
+                    </li>
 
-                <div class="timeline-row" data-reveal>
-                    <div class="timeline-date mono">2018 — 2020</div>
-                    <div class="timeline-body">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <h4 class="timeline-title">Sodexo <span class="timeline-role">Global Solutions
-                                Architect</span></h4>
-                        <p class="timeline-tags mono">Pagamentos · Benefícios</p>
-                        <p class="timeline-description">
-                            No time global, projetei integrações de pagamento e benefícios em operações
-                            internacionais e participei da modernização de sistemas legados.
-                        </p>
-                    </div>
-                </div>
+                    <li class="stop" id="drconsulta" data-parada="drconsulta">
+                        <header class="stop-head">
+                            <button type="button" class="stop-lamp" aria-label="Ir até o dr.consulta no mapa"></button>
+                            <h3>dr.consulta</h3>
+                            <p class="stop-when px"><time datetime="2020">2020</time> – <time datetime="2021">2021</time></p>
+                            <p class="stop-what">Saúde e segurança da informação</p>
+                        </header>
+                        <ol class="roles">
+                            <li class="role">
+                                <h4>Head de Arquitetura e CISO</h4>
+                                <p>Estruturei o programa de segurança da informação, com proteção de dados de milhões
+                                    de pacientes.</p>
+                            </li>
+                        </ol>
+                    </li>
 
-                <div class="timeline-row timeline-row--last" data-reveal>
-                    <div class="timeline-date mono">2018</div>
-                    <div class="timeline-body">
-                        <span class="timeline-node" aria-hidden="true"></span>
-                        <h4 class="timeline-title">Grupo DASA <span class="timeline-role">Líder Técnico</span></h4>
-                        <p class="timeline-tags mono">Saúde · Diagnóstico · Multi-cloud</p>
-                        <p class="timeline-description">
-                            Líder técnico em plataformas de diagnóstico. Trabalhei na infraestrutura
-                            multi-cloud que sustentava o processamento de exames.
-                        </p>
-                    </div>
-                </div>
+                    <li class="stop" id="sodexo" data-parada="sodexo">
+                        <header class="stop-head">
+                            <button type="button" class="stop-lamp" aria-label="Ir até a Sodexo no mapa"></button>
+                            <h3>Sodexo</h3>
+                            <p class="stop-when px"><time datetime="2018">2018</time> – <time datetime="2020">2020</time></p>
+                            <p class="stop-what">Pagamentos e benefícios</p>
+                        </header>
+                        <ol class="roles">
+                            <li class="role">
+                                <h4>Global Solutions Architect</h4>
+                                <p>No time global, projetei integrações de pagamento e benefícios em operações
+                                    internacionais e participei da modernização de sistemas legados.</p>
+                            </li>
+                        </ol>
+                    </li>
+
+                    <li class="stop" id="dasa" data-parada="dasa">
+                        <header class="stop-head">
+                            <button type="button" class="stop-lamp" aria-label="Ir até o Grupo DASA no mapa"></button>
+                            <h3>Grupo DASA</h3>
+                            <p class="stop-when px"><time datetime="2018">2018</time></p>
+                            <p class="stop-what">Saúde e diagnóstico</p>
+                        </header>
+                        <ol class="roles">
+                            <li class="role">
+                                <h4>Líder técnico</h4>
+                                <p>Líder técnico em plataformas de diagnóstico. Trabalhei na infraestrutura multi-cloud
+                                    que sustentava o processamento de exames.</p>
+                            </li>
+                        </ol>
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
 
-    <!-- 04. Imprensa -->
-    <section class="section section--alt" id="imprensa">
+    <!-- Imprensa -->
+    <section class="section section--night" id="imprensa">
         <div class="container">
-            <div class="section-header" data-reveal>
-                <div>
-                    <div class="section-badge mono">// 04 — IMPRENSA</div>
-                    <h2 class="section-title">Na imprensa</h2>
-                </div>
-                <p class="section-subtitle">
+            <div class="section-header">
+                <h2 class="section-title" data-reveal>Na imprensa</h2>
+                <p class="section-subtitle" data-reveal>
                     Da mesa de CIOs da Forbes a artigos sobre IA na CNN Brasil, no Olhar Digital e em veículos do
                     setor.
                 </p>
             </div>
 
-            <article class="press-feature" data-reveal>
-                <figure class="figure-plate">
-                    <div class="frame">
-                        <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
-                        <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
-                        <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
-                        <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
-                        <img src="forbes_bruno.png"
-                            alt="Bruno Kawakami no Forbes Power Lunch — Melhores CIOs do Brasil, 2024"
-                            class="plate-img plate-img--raised" loading="lazy" />
-                    </div>
-                    <figcaption class="figure-caption mono">FIG.02 — FORBES POWER LUNCH · MELHORES CIOS · 2024
-                    </figcaption>
+            <article class="press-feature">
+                <figure data-reveal>
+                    <img src="forbes_bruno.png" alt="Bruno Kawakami no Forbes Power Lunch, Melhores CIOs do Brasil, 2024"
+                        class="press-img" width="800" height="480" loading="lazy" />
                 </figure>
 
-                <div class="press-feature-text">
-                    <span class="press-kicker mono">Forbes Brasil · 2024</span>
-                    <h3 class="press-title">Forbes Power Lunch — Melhores CIOs</h3>
+                <div class="press-feature-text" data-reveal>
+                    <p class="press-kicker px">Forbes Brasil, 2024</p>
+                    <h3 class="press-title">Forbes Power Lunch: Melhores CIOs</h3>
                     <div class="prose">
                         <p>
                             Participei como CTO da D4Sign da mesa que a <strong>Forbes Brasil</strong> montou com os
-                            C-levels de tecnologia do país para discutir o futuro dos negócios.
+                            C&#8209;levels de tecnologia do país para discutir o futuro dos negócios.
                         </p>
                         <p>
                             A Forbes também registrou minha chegada à D4Sign como CTO, na
                             <a href="https://forbes.com.br/carreira/2021/08/c-suite-adriana-vieira-e-a-nova-diretora-da-nespresso-professional-no-brasil/"
-                                target="_blank" rel="noopener">coluna C-Suite de agosto de 2021</a>.
+                                target="_blank" rel="noopener">coluna C&#8209;Suite de agosto de 2021</a>.
                         </p>
                     </div>
                     <a class="btn press-cta" target="_blank" rel="noopener"
                         href="https://forbes.com.br/last/2024/09/c-levels-da-tecnologia-discutem-o-futuro-dos-negocios-no-forbes-power-lunch-melhores-cios/">
-                        Ler na Forbes <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        Ler na Forbes <span class="seta px" aria-hidden="true">↗</span>
                     </a>
                 </div>
             </article>
 
-            <div class="media-grid">
-                <a class="media-card" data-reveal target="_blank" rel="noopener"
+            <div class="press-list">
+                <a class="press-row" data-reveal target="_blank" rel="noopener"
                     href="https://www.cnnbrasil.com.br/tecnologia/alucinacao-entenda-por-que-e-como-chatbots-de-ia-podem-dar-respostas-erradas/">
-                    <span class="card-arrow mono" aria-hidden="true">↗</span>
-                    <img src="cnn.png" alt="CNN Brasil" class="media-logo" loading="lazy" />
-                    <h5>CNN Brasil</h5>
-                    <p>Por que chatbots de IA podem dar respostas erradas</p>
+                    <img src="cnn.png" alt="CNN Brasil" class="press-logo press-logo--cnn" loading="lazy" />
+                    <h4>Por que chatbots de IA podem dar respostas erradas</h4>
+                    <span class="seta px" aria-hidden="true">↗</span>
                 </a>
 
-                <a class="media-card" data-reveal target="_blank" rel="noopener"
+                <a class="press-row" data-reveal target="_blank" rel="noopener"
                     href="https://olhardigital.com.br/2022/08/17/colunistas/onde-esta-toda-inteligencia-artificial-no-mundo-moderno/">
-                    <span class="card-arrow mono" aria-hidden="true">↗</span>
-                    <img src="olhar.jpg" alt="Olhar Digital" class="media-logo media-logo--knockout" loading="lazy" />
-                    <h5>Olhar Digital</h5>
-                    <p>Onde está toda a inteligência artificial no mundo moderno</p>
+                    <img src="olhar.jpg" alt="Olhar Digital" class="press-logo press-logo--knockout" loading="lazy" />
+                    <h4>Onde está toda a inteligência artificial no mundo moderno</h4>
+                    <span class="seta px" aria-hidden="true">↗</span>
                 </a>
 
-                <a class="media-card" data-reveal target="_blank" rel="noopener"
+                <a class="press-row" data-reveal target="_blank" rel="noopener"
                     href="https://tiinside.com.br/16/10/2024/de-y-a-alfa-geracoes-mais-novas-estao-sofrendo-o-impacto-da-ai-no-qi/">
-                    <span class="card-arrow mono" aria-hidden="true">↗</span>
-                    <img src="ti.png" alt="TI Inside" class="media-logo media-logo--mono" loading="lazy" />
-                    <h5>TI Inside</h5>
-                    <p>O impacto da IA nas novas gerações</p>
+                    <img src="ti.png" alt="TI Inside" class="press-logo press-logo--mono" loading="lazy" />
+                    <h4>O impacto da IA nas novas gerações</h4>
+                    <span class="seta px" aria-hidden="true">↗</span>
                 </a>
 
-                <a class="media-card" data-reveal target="_blank" rel="noopener"
+                <a class="press-row" data-reveal target="_blank" rel="noopener"
                     href="https://www.saudebusiness.com/artigos/ia-na-medicina-um-aliado-nao-uma-ameaca/">
-                    <span class="card-arrow mono" aria-hidden="true">↗</span>
-                    <img src="saude.png" alt="Saúde Business" class="media-logo media-logo--mono" loading="lazy" />
-                    <h5>Saúde Business</h5>
-                    <p>IA na medicina: um aliado, não uma ameaça</p>
+                    <img src="saude.png" alt="Saúde Business" class="press-logo press-logo--mono" loading="lazy" />
+                    <h4>IA na medicina: um aliado, não uma ameaça</h4>
+                    <span class="seta px" aria-hidden="true">↗</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 05. Projetos -->
+    <!-- Projetos -->
     <section class="section" id="projetos">
         <div class="container">
-            <div class="section-header" data-reveal>
-                <div>
-                    <div class="section-badge mono">// 05 — PROJETOS</div>
-                    <h2 class="section-title">Ainda construo</h2>
-                </div>
-                <p class="section-subtitle">
+            <div class="section-header">
+                <h2 class="section-title" data-reveal>Ainda construo</h2>
+                <p class="section-subtitle" data-reveal>
                     Projetos pessoais que construí e mantenho no ar.
                 </p>
             </div>
 
-            <div class="projects-grid">
-                <a class="project-card" data-reveal href="https://chessframe.com" target="_blank" rel="noopener">
-                    <span class="project-index mono" aria-hidden="true">P/01</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-chess"></i></span>
-                    <h4>ChessFrame</h4>
+            <div class="projects">
+                <a class="project" data-reveal href="https://chessframe.com" target="_blank" rel="noopener">
+                    <canvas class="tela" data-tela="xadrez" aria-hidden="true"></canvas>
+                    <h3>ChessFrame</h3>
                     <p>
                         Gera vídeos a partir da notação de partidas de xadrez: você insere a notação e ele monta o
-                        vídeo — para análise, ensino e compartilhamento.
+                        vídeo, para análise, ensino e compartilhamento.
                     </p>
-                    <span class="project-link">chessframe.com <i class="fas fa-arrow-right"
-                            aria-hidden="true"></i></span>
+                    <span class="project-link px">chessframe.com <span class="seta" aria-hidden="true">↗</span></span>
                 </a>
 
-                <a class="project-card" data-reveal href="https://gonesheet.com" target="_blank" rel="noopener">
-                    <span class="project-index mono" aria-hidden="true">P/02</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-table"></i></span>
-                    <h4>GoneSheet</h4>
+                <a class="project" data-reveal href="https://gonesheet.com" target="_blank" rel="noopener">
+                    <canvas class="tela" data-tela="planilha" aria-hidden="true"></canvas>
+                    <h3>GoneSheet</h3>
                     <p>
-                        Planilha temporária no navegador, para prototipagem rápida e cálculos pontuais — sem
+                        Planilha temporária no navegador, para prototipagem rápida e cálculos pontuais, sem
                         configurar nada para começar.
                     </p>
-                    <span class="project-link">gonesheet.com <i class="fas fa-arrow-right"
-                            aria-hidden="true"></i></span>
+                    <span class="project-link px">gonesheet.com <span class="seta" aria-hidden="true">↗</span></span>
                 </a>
 
-                <a class="project-card" data-reveal href="https://apifastmock.com/" target="_blank" rel="noopener">
-                    <span class="project-index mono" aria-hidden="true">P/03</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-plug"></i></span>
-                    <h4>API Fast Mock</h4>
+                <a class="project" data-reveal href="https://apifastmock.com/" target="_blank" rel="noopener">
+                    <canvas class="tela" data-tela="mock" aria-hidden="true"></canvas>
+                    <h3>API Fast Mock</h3>
                     <p>
                         Servidor de mock HTTP sem estado: cada endpoint é descrito por um token autossuficiente
-                        na própria URL — fácil de compartilhar, versionar e reproduzir.
+                        na própria URL, fácil de compartilhar, versionar e reproduzir.
                     </p>
-                    <span class="project-link">apifastmock.com <i class="fas fa-arrow-right"
-                            aria-hidden="true"></i></span>
+                    <span class="project-link px">apifastmock.com <span class="seta" aria-hidden="true">↗</span></span>
                 </a>
 
-                <a class="project-card" data-reveal href="https://kaleidoimages.ai" target="_blank" rel="noopener">
-                    <span class="project-index mono" aria-hidden="true">P/04</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-images"></i></span>
-                    <h4>KaleidoImages</h4>
+                <a class="project" data-reveal href="https://kaleidoimages.ai" target="_blank" rel="noopener">
+                    <canvas class="tela" data-tela="caleidoscopio" aria-hidden="true"></canvas>
+                    <h3>KaleidoImages</h3>
                     <p>
                         Repositório público com API e mais de 5.000 imagens geradas por IA no meu laboratório,
                         aberto para quem precisa de imagens em projetos.
                     </p>
-                    <span class="project-link">kaleidoimages.ai <i class="fas fa-arrow-right"
-                            aria-hidden="true"></i></span>
+                    <span class="project-link px">kaleidoimages.ai <span class="seta" aria-hidden="true">↗</span></span>
                 </a>
 
-                <a class="project-card" data-reveal href="https://dropp.news" target="_blank" rel="noopener">
-                    <span class="project-index mono" aria-hidden="true">P/05</span>
-                    <span class="project-icon" aria-hidden="true"><i class="fas fa-newspaper"></i></span>
-                    <h4>Dropp.news</h4>
+                <a class="project" data-reveal href="https://dropp.news" target="_blank" rel="noopener">
+                    <canvas class="tela" data-tela="stories" aria-hidden="true"></canvas>
+                    <h3>Dropp.news</h3>
                     <p>
                         Portal de notícias em formato de stories e threads, com conteúdo curado e gerado com
                         apoio de IA.
                     </p>
-                    <span class="project-link">dropp.news <i class="fas fa-arrow-right"
-                            aria-hidden="true"></i></span>
+                    <span class="project-link px">dropp.news <span class="seta" aria-hidden="true">↗</span></span>
                 </a>
 
-                <!-- Easter egg: a sala secreta fecha a grade de 3 colunas.
-                     Abre com a Canção de Ninar da Zelda (← ↑ → ← ↑ →) ou com um clique. -->
-                <div class="project-card project-card--secret" data-reveal>
-                    <span class="project-index mono" aria-hidden="true">P/??</span>
-                    <span class="project-icon" aria-hidden="true">
-                        <svg class="chest chest--closed" viewBox="0 0 14 12" fill="currentColor"
-                            shape-rendering="crispEdges">
-                            <path
-                                d="M2 2h10v1h-10zM1 3h1v1h-1zM12 3h1v1h-1zM0 4h1v1h-1zM13 4h1v1h-1zM0 5h14v1h-14zM0 6h1v5h-1zM6 6h2v1h-2zM13 6h1v5h-1zM6 8h2v1h-2zM0 11h14v1h-14z" />
-                            <path opacity="0.28"
-                                d="M2 3h10v1h-10zM1 4h12v1h-12zM1 6h5v3h-5zM8 6h5v3h-5zM1 9h12v2h-12z" />
-                        </svg>
-                        <svg class="chest chest--open" viewBox="0 0 14 12" fill="currentColor"
-                            shape-rendering="crispEdges">
-                            <path
-                                d="M3 0h1v1h-1zM6 0h1v1h-1zM9 0h1v1h-1zM1 1h1v1h-1zM12 1h1v1h-1zM2 2h10v1h-10zM1 3h1v1h-1zM12 3h1v1h-1zM0 4h14v1h-14zM0 5h1v1h-1zM13 5h1v1h-1zM0 6h14v1h-14zM0 7h1v4h-1zM6 7h2v1h-2zM13 7h1v4h-1zM6 9h2v1h-2zM0 11h14v1h-14z" />
-                            <path opacity="0.28" d="M2 3h10v1h-10zM1 7h5v3h-5zM8 7h5v3h-5zM1 10h12v1h-12z" />
-                            <path opacity="0.6" d="M1 5h12v1h-12z" />
-                        </svg>
-                    </span>
-                    <h4 class="secret-title">???</h4>
-                    <p>
-                        Uma sala secreta. Dizem que ela abre com uma canção.
-                    </p>
-                    <button type="button" class="project-link secret-open" data-zelda-summon="Você encontrou a Triforce!"
-                        aria-label="Abrir a sala secreta">← ↑ → ← ↑ →</button>
+                <!-- A sala secreta fecha a grade de 3 colunas e abre quando a música do rio for tocada inteira -->
+                <div class="project project--secret" id="sala-secreta" data-reveal>
+                    <canvas class="tela" data-tela="sala" aria-hidden="true"></canvas>
+                    <div class="secret-closed">
+                        <h3>???</h3>
+                        <p>
+                            Uma sala secreta. Ela abre com uma música, e cada lanterna do rio guarda um pedaço dela.
+                        </p>
+                        <a class="project-link px" href="#mapa"><span class="secret-count">0 de 6 lanternas</span> <span class="seta" aria-hidden="true">↑</span></a>
+                    </div>
+                    <div class="secret-open" hidden>
+                        <h3>Você subiu o rio inteiro</h3>
+                        <p>
+                            Obrigado por ler até o fim, do seu jeito. Me escreva com o assunto “Rio acima” e eu vou
+                            saber que você chegou na nascente.
+                        </p>
+                        <a class="project-link px" href="mailto:bru.kawakami@gmail.com?subject=Rio%20acima">Escrever agora <span class="seta" aria-hidden="true">→</span></a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 06. Contato -->
-    <section class="section section--alt" id="contato">
+    <!-- Contato -->
+    <section class="section section--contact" id="contato">
         <div class="container">
             <div class="contact-layout">
-                <div class="contact-intro" data-reveal>
-                    <div class="section-badge mono">// 06 — CONTATO</div>
-                    <h2 class="section-title">Vamos conversar?</h2>
-                    <p class="contact-lead">
+                <div class="contact-intro">
+                    <h2 class="section-title" data-reveal>Vamos conversar?</h2>
+                    <p class="contact-lead" data-reveal>
                         Aberto a conversas sobre liderança de engenharia, IA aplicada a produto, due diligence
-                        técnica, imprensa e eventos — e a novas oportunidades.
+                        técnica, imprensa e eventos, e a novas oportunidades.
                     </p>
 
-                    <p class="contact-quest mono">
+                    <p class="contact-quest px" data-reveal>
                         <svg class="pixel-sword" viewBox="0 0 12 5" fill="currentColor" shape-rendering="crispEdges"
                             aria-hidden="true">
                             <path d="M3 0h1v1h-1zM3 1h8v1h-8zM0 2h4v1h-4zM11 2h1v1h-1zM3 3h8v1h-8zM3 4h1v1h-1z" />
@@ -698,17 +735,17 @@
                         É perigoso ir sozinho! Pegue isto.
                     </p>
 
-                    <ul class="contact-direct">
+                    <ul class="contact-direct" data-reveal>
                         <li>
                             <a href="mailto:bru.kawakami@gmail.com">
-                                <span><i class="fas fa-envelope" aria-hidden="true"></i> bru.kawakami@gmail.com</span>
-                                <span class="mono" aria-hidden="true">→</span>
+                                <span>bru.kawakami@gmail.com</span>
+                                <span class="seta px" aria-hidden="true">→</span>
                             </a>
                         </li>
                         <li>
                             <a href="https://www.linkedin.com/in/bruno-akio-kawakami/" target="_blank" rel="noopener">
-                                <span><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn</span>
-                                <span class="mono" aria-hidden="true">↗</span>
+                                <span>LinkedIn</span>
+                                <span class="seta px" aria-hidden="true">↗</span>
                             </a>
                         </li>
                     </ul>
@@ -717,17 +754,17 @@
                 <form class="contact-form" data-reveal action="https://formspree.io/f/xjkkbygp" method="POST"
                     target="_blank">
                     <div class="form-group">
-                        <label class="form-label mono" for="form-nome">Nome<span class="us">_</span></label>
+                        <label class="form-label" for="form-nome">Nome</label>
                         <input class="form-control" id="form-nome" type="text" name="nome" autocomplete="name"
                             required />
                     </div>
                     <div class="form-group">
-                        <label class="form-label mono" for="form-email">E-mail<span class="us">_</span></label>
+                        <label class="form-label" for="form-email">E-mail</label>
                         <input class="form-control" id="form-email" type="email" name="email" autocomplete="email"
                             required />
                     </div>
                     <div class="form-group">
-                        <label class="form-label mono" for="form-mensagem">Mensagem<span class="us">_</span></label>
+                        <label class="form-label" for="form-mensagem">Mensagem</label>
                         <textarea class="form-control" id="form-mensagem" name="mensagem" rows="5" required></textarea>
                     </div>
                     <button type="submit" class="btn btn--solid btn--block" data-magnetic>Enviar mensagem</button>
@@ -736,16 +773,16 @@
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="site-footer mono">
+    </main>
+
+    <!-- Rodapé: o rio em São Paulo, na hora que é agora em São Paulo -->
+    <footer class="site-footer">
+        <div class="panorama" id="panorama" aria-hidden="true"><canvas></canvas><span class="panorama-hora px"></span></div>
         <div class="container footer-inner">
-            <span>© 2026 BRUNO KAWAKAMI — CTO E ENGENHEIRO DE IA</span>
+            <span>© 2026 Bruno Kawakami, CTO e Engenheiro de IA</span>
             <span class="footer-links">
                 <a href="https://www.linkedin.com/in/bruno-akio-kawakami/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="mailto:bru.kawakami@gmail.com">E-mail</a>
-            </span>
-            <span class="footer-end">
-                SP — BR · 23°33′S 46°38′W
                 <button type="button" class="footer-triforce" data-zelda-summon="É um segredo para todo mundo."
                     title="É um segredo para todo mundo." aria-label="É um segredo para todo mundo.">
                     <svg viewBox="0 0 20 17.32" aria-hidden="true">
@@ -758,6 +795,7 @@
 
     <!-- Scripts -->
     <script src="main.js"></script>
+    <script src="rio.js" defer></script>
 
     <!-- Google Translate -->
     <script type="text/javascript">

@@ -3,7 +3,8 @@
    - Campo de dados do hero (4 engines: 3 em canvas 2D + wormhole em WebGL)
    - Decode/scramble nos títulos
    - Reveals de scroll, contadores, botões magnéticos
-   - Relógio ao vivo, barra de progresso, menu mobile
+   - Relógio ao vivo, barra de progresso, seção atual, menu mobile
+   (o mapa jogável e o resto da camada 8-bit ficam no rio.js)
    ============================================================ */
 (function () {
     'use strict';
@@ -169,8 +170,9 @@
     function initChrome() {
         var clock = document.getElementById('hero-clock');
         if (clock) {
+            // a hora é a de São Paulo, não a de quem visita
             var tick = function () {
-                clock.textContent = new Date().toLocaleTimeString('pt-BR') + ' BRT';
+                clock.textContent = new Date().toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo' }) + ' BRT';
             };
             tick();
             setInterval(tick, 1000);
@@ -186,7 +188,7 @@
                 raf = null;
                 var d = document.documentElement;
                 var p = Math.min(1, d.scrollTop / Math.max(1, d.scrollHeight - d.clientHeight));
-                bar.style.transform = 'scaleX(' + p + ')';
+                bar.style.clipPath = 'inset(0 ' + (100 - p * 100).toFixed(2) + '% 0 0)';
             });
         };
         window.addEventListener('scroll', onScroll, { passive: true });
@@ -202,12 +204,14 @@
 
         var close = function () {
             menu.classList.remove('is-open');
+            document.documentElement.classList.remove('menu-aberto');
             toggle.setAttribute('aria-expanded', 'false');
             toggle.setAttribute('aria-label', 'Abrir menu');
         };
 
         toggle.addEventListener('click', function () {
             var open = menu.classList.toggle('is-open');
+            document.documentElement.classList.toggle('menu-aberto', open);
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
         });
@@ -221,7 +225,25 @@
         });
     }
 
-    /* ========================================================
+    // ── Seção atual marcada na navegação ─────────────────────
+    function initSpy() {
+        var links = document.querySelectorAll('.nav-link[href^="#"]');
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+                for (var i = 0; i < links.length; i++) {
+                    if (links[i].getAttribute('href') !== '#' + en.target.id) continue;
+                    if (en.isIntersecting) links[i].setAttribute('aria-current', 'true');
+                    else links[i].removeAttribute('aria-current');
+                }
+            });
+        }, { rootMargin: '-45% 0px -54% 0px' });
+        for (var i = 0; i < links.length; i++) {
+            var alvo = document.querySelector(links[i].getAttribute('href'));
+            if (alvo) io.observe(alvo);
+        }
+    }
+
     /* ========================================================
        Campo de dados do hero
        ======================================================== */
@@ -1684,19 +1706,9 @@
             }, 400);
         }
 
-        function openChest() {
-            var cards = document.querySelectorAll('.project-card--secret');
-            for (var i = 0; i < cards.length; i++) {
-                cards[i].classList.add('is-open');
-                var title = cards[i].querySelector('.secret-title');
-                if (title) title.textContent = 'Segredo encontrado';
-            }
-        }
-
         function summon(line) {
             if (link && link.state === 'item') return; // já está com o item erguido
             chime('secret');
-            openChest();
             var pages = [line];
             var fresh = !link;
             if (fresh) {
@@ -1812,6 +1824,7 @@
 
     ready(function () {
         initNav();
+        initSpy();
         initChrome();
         initReveals();
         initScramble();

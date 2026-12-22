@@ -1778,7 +1778,7 @@ a.project-link:hover {
 
 .panorama-hora {
     position: absolute;
-    right: var(--gutter);
+    left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
     bottom: 12px;
     font-size: 1rem;
     line-height: 1.2;
@@ -1799,10 +1799,12 @@ a.project-link:hover {
     color: var(--fg-3);
 }
 
+/* o canto inferior direito fica livre para o botão do BrunoBot */
 .footer-links {
     display: flex;
     align-items: center;
     gap: 28px;
+    margin-right: 88px;
 }
 
 .footer-links a {
@@ -2372,7 +2374,6 @@ iframe.skiptranslate {
     }
 
     .panorama-hora {
-        right: auto;
         left: 0;
         top: 0;
         bottom: auto;

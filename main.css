@@ -9,6 +9,22 @@
    ============================================================ */
 
 @font-face {
+    font-family: 'Inter';
+    src: url('fontes/inter-latin.woff2') format('woff2');
+    font-weight: 300 600;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Inter';
+    src: url('fontes/inter-latin-ext.woff2') format('woff2');
+    font-weight: 300 600;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
     font-family: 'Geist Pixel';
     src: url('fontes/geist-pixel-square.woff2') format('woff2');
     font-weight: 400;
@@ -1766,6 +1782,23 @@ a.project-link:hover {
     border-color: var(--lume);
 }
 
+.form-nota {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    color: var(--fg-3);
+    text-wrap: pretty;
+}
+
+.form-nota a {
+    color: var(--fg-2);
+    text-underline-offset: 0.25em;
+}
+
+.form-nota a:hover {
+    color: #fff;
+}
+
 /* ── Rodapé ────────────────────────────────────────────────── */
 .panorama {
     position: relative;
@@ -1809,12 +1842,14 @@ a.project-link:hover {
     margin-right: 88px;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links [data-cookies] {
     color: var(--fg-2);
     text-decoration: none;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links [data-cookies]:hover {
     color: #fff;
     text-decoration: underline;
     text-underline-offset: 0.25em;
@@ -2092,6 +2127,476 @@ a.project-link:hover {
     margin-bottom: 2.4rem;
 }
 
+/* ── Cookies: aviso, preferências e recado (consentimento.js) ─ */
+.aviso,
+.janela,
+.recado {
+    --cor: var(--line-2);
+    background: #000;
+    color: var(--fg-2);
+    border: 0;
+    box-shadow: 0 -2px 0 var(--cor), 0 2px 0 var(--cor), -2px 0 0 var(--cor), 2px 0 0 var(--cor);
+}
+
+/* Primeiro nível: um cartão no canto livre do hero, acima do botão do BrunoBot
+   e alto o bastante para o Bruno de 8 bits passar por baixo */
+.aviso {
+    position: fixed;
+    inset: auto max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))) 128px auto;
+    z-index: 1027;
+    /* encolhe um pouco antes de encostar no texto do hero */
+    width: clamp(396px, 100vw - 636px, 432px);
+    max-height: calc(100vh - var(--nav-h) - 144px);
+    margin: 0;
+    padding: 24px;
+    overflow: auto;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    animation: chega 0.3s steps(5) both;
+}
+
+.aviso.saindo {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.2s steps(4), transform 0.2s steps(4);
+    animation: none;
+}
+
+@keyframes chega {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}
+
+.aviso-titulo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    font-size: 1.2rem;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.biscoito {
+    flex: none;
+    width: 42px;
+    height: 42px;
+}
+
+.aviso strong {
+    font-weight: 500;
+    color: #fff;
+}
+
+.aviso a,
+.janela a {
+    color: #fff;
+    text-decoration-color: var(--fg-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.aviso a:hover,
+.janela a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* Mesmo tamanho, mesma cor, mesmo peso: nenhuma resposta empurra a outra */
+.aviso-botoes {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.aviso-botoes .btn {
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: 0.98rem;
+}
+
+/* o cartão nunca esconde o foco do teclado nem o fim da página */
+.tem-aviso {
+    scroll-padding-bottom: calc(var(--aviso-h, 0px) + 24px);
+}
+
+/* Segundo nível: uma chave por finalidade */
+.janela {
+    width: min(620px, calc(100vw - 24px));
+    max-height: min(780px, calc(100vh - 24px));
+    max-height: min(780px, calc(100dvh - 24px));
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.janela[open] {
+    display: flex;
+    flex-direction: column;
+    animation: chega 0.25s steps(5) both;
+}
+
+/* um nível de cada vez */
+body:has(.janela[open]) .aviso {
+    visibility: hidden;
+}
+
+.janela::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+}
+
+.janela-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 14px 14px 28px;
+}
+
+.janela h2 {
+    font-size: 1.6rem;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: #fff;
+    outline: none;
+}
+
+.janela-fechar {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--fg-2);
+}
+
+.janela-fechar:hover {
+    color: #fff;
+}
+
+.janela-corpo {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 28px 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--line-2) transparent;
+}
+
+.janela>.aviso-botoes {
+    margin: 0;
+    padding: 18px 28px 22px;
+    border-top: 2px solid var(--line);
+}
+
+.janela--curta {
+    width: min(460px, calc(100vw - 24px));
+}
+
+.janela--curta .janela-corpo {
+    padding-top: 26px;
+}
+
+.janela--curta h2 {
+    margin-bottom: 12px;
+}
+
+.janela--curta p+p {
+    margin-top: 12px;
+}
+
+.finalidade {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 2px solid var(--line);
+}
+
+.finalidade-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+}
+
+.finalidade h3 {
+    font-size: 1.12rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* A chave é uma lanterna: apagada por padrão, e só quem visita acende */
+.chave {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: 0.98rem;
+    line-height: 1;
+    color: var(--fg-3);
+}
+
+label.chave {
+    cursor: pointer;
+}
+
+.chave-estado::before {
+    content: 'Desligada';
+}
+
+.chave:has(:checked) .chave-estado {
+    color: var(--lume);
+}
+
+.chave:has(:checked) .chave-estado::before {
+    content: 'Ligada';
+}
+
+.chave input {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 24px;
+    margin: 2px;
+    background: var(--well);
+    box-shadow: 0 -2px 0 var(--fg-3), 0 2px 0 var(--fg-3), -2px 0 0 var(--fg-3), 2px 0 0 var(--fg-3);
+    cursor: pointer;
+}
+
+.chave input::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 16px;
+    height: 16px;
+    background: var(--fg-3);
+    transition: transform 0.16s steps(4);
+}
+
+.chave input:checked {
+    box-shadow: 0 -2px 0 var(--lume), 0 2px 0 var(--lume), -2px 0 0 var(--lume), 2px 0 0 var(--lume);
+}
+
+.chave input:checked::before {
+    transform: translateX(24px);
+    background: #ffe9ad;
+    box-shadow: 0 0 0 2px var(--lume), 0 0 18px 4px rgba(255, 182, 72, 0.45);
+}
+
+.finalidade summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    width: fit-content;
+    padding: 10px 0;
+    margin-bottom: -10px;
+    font-size: 0.95rem;
+    color: var(--fg-3);
+    cursor: pointer;
+}
+
+.finalidade summary::-webkit-details-marker {
+    display: none;
+}
+
+/* o mesmo cursor ▸ das listas, em miniatura */
+.finalidade summary::before {
+    content: '';
+    width: 6px;
+    height: 10px;
+    background: currentColor;
+    clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 8px, 2px 8px, 2px 10px, 0 10px);
+}
+
+.finalidade [open]>summary::before {
+    transform: rotate(90deg);
+}
+
+.finalidade summary:hover,
+.finalidade [open]>summary {
+    color: #fff;
+}
+
+.finalidade dl,
+.trato dl {
+    display: grid;
+    gap: 10px;
+}
+
+.finalidade dl {
+    margin-top: 12px;
+    font-size: 0.95rem;
+}
+
+.finalidade dl>div,
+.trato dl>div {
+    display: grid;
+    grid-template-columns: 9.5em minmax(0, 1fr);
+    gap: 2px 20px;
+}
+
+.finalidade dt,
+.trato dt {
+    font-family: var(--pixel);
+    color: var(--fg-3);
+}
+
+.janela code,
+.politica code {
+    font-family: var(--pixel);
+    color: #fff;
+    overflow-wrap: anywhere;
+}
+
+.janela-nota {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2px solid var(--line);
+    font-size: 0.95rem;
+    color: var(--fg-3);
+}
+
+/* Confirmação curta, na base da tela */
+.recado {
+    position: fixed;
+    left: 50%;
+    bottom: 92px;
+    z-index: 1031;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter));
+    padding: 10px 18px 12px;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    color: #fff;
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s steps(4), transform 0.2s steps(4), visibility 0s 0.2s;
+}
+
+.recado.visivel {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+}
+
+/* Ocupa o lugar do seletor do Google até alguém pedir a tradução */
+.traduzir {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 2px solid var(--line-2);
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--fg-2);
+    white-space: nowrap;
+}
+
+.traduzir::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 100% 2px, 8px 2px, 8px 4px, 6px 4px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px);
+}
+
+.traduzir:hover {
+    color: #fff;
+}
+
+/* ── Política de privacidade e cookies ─────────────────────── */
+.politica {
+    padding: calc(var(--nav-h) + clamp(56px, 8vw, 112px)) 0 clamp(80px, 10vw, 140px);
+}
+
+/* aqui não tem BrunoBot: o canto do rodapé não precisa ficar livre */
+.politica+.site-footer .footer-links {
+    margin-right: 0;
+}
+
+.politica-topo {
+    max-width: 780px;
+    margin-bottom: clamp(56px, 7vw, 96px);
+}
+
+.politica-topo .prose {
+    margin-top: 28px;
+}
+
+.politica-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 32px 0 26px;
+}
+
+.politica-data {
+    font-size: 1rem;
+    color: var(--fg-3);
+}
+
+.politica-bloco {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 24px 72px;
+    padding: 44px 0;
+    border-top: 2px solid var(--line);
+}
+
+.politica-bloco h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+.politica-bloco .prose {
+    max-width: 40em;
+}
+
+.trato {
+    scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.trato+.trato {
+    margin-top: 44px;
+}
+
+.trato h3 {
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+}
+
+.trato dl {
+    max-width: 46em;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--fg-2);
+}
+
+.trato dd a {
+    color: var(--fg);
+    text-decoration-color: var(--fg-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+}
+
+.trato dd a:hover {
+    text-decoration-color: currentColor;
+}
+
 /* ── Reveals de scroll ─────────────────────────────────────── */
 /* Só escondem quando o JS está ativo; sem JS, tudo aparece normalmente. */
 .js [data-reveal] {
@@ -2231,6 +2736,68 @@ iframe.skiptranslate {
     .nav-lang {
         margin-top: 18px;
     }
+
+    .nav-inner>.nav-lang {
+        margin-top: 0;
+    }
+}
+
+/* Tablet em pé e celular deitado: não sobra canto livre, então o cartão de cookies
+   vira uma tira baixa (o mesmo limite está no consentimento.js) */
+@media (max-width: 1010px) {
+    .aviso {
+        inset: auto 14px calc(10px + env(safe-area-inset-bottom, 0px)) 14px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 324px;
+        gap: 10px 24px;
+        width: auto;
+        max-width: none;
+        max-height: none;
+        padding: 16px 20px;
+        line-height: 1.5;
+    }
+
+    .aviso-titulo {
+        margin: 0;
+    }
+
+    .biscoito {
+        width: 28px;
+        height: 28px;
+    }
+
+    .aviso p {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .aviso .aviso-botoes {
+        margin: 0;
+    }
+
+    .tem-aviso body {
+        padding-bottom: calc(var(--aviso-h, 0px) + 24px);
+    }
+
+    /* senão o Bruno de 8 bits aparece cortado por baixo dela */
+    .tem-aviso .hero-stage {
+        visibility: hidden;
+    }
+}
+
+/* os botões do hero ficam acima da tira */
+@media (min-width: 641px) and (max-width: 1010px) and (min-height: 700px) {
+    .hero-content {
+        padding-bottom: calc(96px + 9vh);
+    }
+}
+
+/* Janela larga e baixa: o cartão desce para caber inteiro */
+@media (min-width: 1011px) and (max-height: 560px) {
+    .aviso {
+        bottom: 14px;
+        max-height: calc(100vh - var(--nav-h) - 28px);
+    }
 }
 
 /* Telas em retrato: o texto do hero ocupa a largura inteira, então a
@@ -2258,6 +2825,7 @@ iframe.skiptranslate {
     .about-layout,
     .press-feature,
     .contact-layout,
+    .politica-bloco,
     .journey {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -2500,6 +3068,59 @@ iframe.skiptranslate {
         align-items: flex-start;
         text-wrap: balance;
     }
+
+    .footer-links {
+        flex-wrap: wrap;
+        gap: 10px 28px;
+    }
+
+    /* O cartão vira uma faixa na base da tela, ao alcance do polegar */
+    .aviso {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        display: block;
+        max-height: calc(100vh - var(--nav-h) - 28px);
+        max-height: calc(100svh - var(--nav-h) - 28px);
+        padding: 20px;
+        line-height: 1.6;
+    }
+
+    .aviso-titulo {
+        margin-bottom: 14px;
+    }
+
+    .biscoito {
+        width: 42px;
+        height: 42px;
+    }
+
+    .aviso .aviso-botoes {
+        margin-top: 20px;
+    }
+
+    .janela-topo {
+        padding: 12px 8px 10px 20px;
+    }
+
+    .janela h2 {
+        font-size: 1.4rem;
+    }
+
+    .janela-corpo {
+        padding: 0 20px 20px;
+    }
+
+    .janela>.aviso-botoes {
+        padding: 16px 20px 18px;
+    }
+
+    .finalidade dl>div,
+    .trato dl>div {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .politica-acoes .btn {
+        flex: 1 1 auto;
+    }
 }
 
 /* Telas de 320px: a telinha encolhe para o número caber inteiro */
@@ -2516,6 +3137,26 @@ iframe.skiptranslate {
     .modules .tela {
         width: 104px;
         margin-right: 16px;
+    }
+
+    .aviso {
+        padding: 16px;
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .aviso-titulo {
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+    }
+
+    .biscoito {
+        width: 28px;
+        height: 28px;
+    }
+
+    .aviso .aviso-botoes {
+        margin-top: 14px;
     }
 }
 
@@ -2573,7 +3214,8 @@ iframe.skiptranslate {
     .source,
     .role-link,
     a.project-link,
-    .footer-links a {
+    .footer-links a,
+    .footer-links [data-cookies] {
         display: inline-block;
         padding-block: 10px;
         margin-block: -10px;
@@ -2597,7 +3239,8 @@ iframe.skiptranslate {
         margin-top: 2px;
     }
 
-    .footer-links a {
+    .footer-links a,
+    .footer-links [data-cookies] {
         padding-inline: 6px;
         margin-inline: -6px;
     }
@@ -2675,6 +3318,8 @@ iframe.skiptranslate {
 
 @media print {
 
+    .aviso,
+    .recado,
     .zelda-link,
     .zelda-dialog,
     .mapa-col,

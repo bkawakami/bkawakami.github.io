@@ -2411,7 +2411,7 @@
             var mede = function () {
                 var w = c.clientWidth, h = c.clientHeight, dpr = window.devicePixelRatio || 1;
                 if (!w) return;
-                var k = Math.max(1, Math.round(w * dpr / (papel && c.closest('.stat') ? 82 : 104)));
+                var k = Math.max(1, Math.min(Math.round(w * dpr / (papel && w < 200 || c.closest('.stat') ? 82 : 104)), Math.floor(h * dpr / 46)));
                 c.width = d.w = Math.round(w * dpr / k); c.height = d.h = Math.round(h * dpr / k);
             };
             var pinta = function (t) {
@@ -2561,7 +2561,7 @@
             raf = null;
             if (!on) return;
             raio += ((x < 0 ? 0 : 1) * Math.min(210, window.innerWidth * 0.34) / k - raio) * (reduceMotion ? 1 : 0.14);
-            var r = raio + (reduceMotion ? 0 : Math.sin(t / 170) * 0.7), cx = x / k, cy = y / k, r2 = r * r, breu = (246 << 24) >>> 0, meia = (150 << 24) >>> 0, quente = (22 << 24 | 0x48b6ff) >>> 0;
+            var r = raio + (reduceMotion ? 0 : Math.sin(t / 170) * 0.7), cx = x / k, cy = y / k, r2 = r * r, breu = (246 << 24) >>> 0, meia = (150 << 24) >>> 0, quente = (15 << 24 | 0x48b6ff) >>> 0;
             for (var j = 0, i = 0; j < h; j++) {
                 var dy = j - cy;
                 for (var q = 0; q < w; q++, i++) {
@@ -2580,6 +2580,7 @@
             if (!reduceMotion) raf = requestAnimationFrame(quadro);
         }
         function move(e) { x = e.clientX; y = e.clientY; if (reduceMotion && on) quadro(0); }
+        function dedo(e) { if (e.touches[0]) move(e.touches[0]); }
         function tecla(e) { if (e.key === 'Escape') troca(); }
         function troca() {
             on = !on;
@@ -2594,12 +2595,14 @@
                 for (var i = 0; i < 16; i++) vagas.push({ x: hash2(i, 1), y: hash2(i, 2), a: i, f: i * 1.7 });
                 k = 4; mede();
                 window.addEventListener('pointermove', move, { passive: true }); window.addEventListener('pointerdown', move, { passive: true });
+                window.addEventListener('touchmove', dedo, { passive: true });
                 window.addEventListener('resize', mede); document.addEventListener('keydown', tecla);
                 quadro(0);
             } else {
                 if (raf) cancelAnimationFrame(raf);
                 raf = null;
                 window.removeEventListener('pointermove', move); window.removeEventListener('pointerdown', move);
+                window.removeEventListener('touchmove', dedo);
                 window.removeEventListener('resize', mede); document.removeEventListener('keydown', tecla);
                 caixa.remove(); sair.remove();
             }
@@ -2707,7 +2710,9 @@
 
         var raf = null, ve = function () {
             raf = null;
-            var baixo = window.innerWidth <= 900, linha = window.innerHeight * (baixo ? 0.74 : 0.46), r = lista.getBoundingClientRect(), id = null;
+            // linha de leitura: com o mapa em cima, conta só o espaço que sobra embaixo dele
+            var alt = window.innerHeight, r = lista.getBoundingClientRect(), m = mapaEl.getBoundingClientRect(), id = null;
+            var linha = r.left > m.right - 4 ? alt * 0.46 : Math.min(alt * 0.8, m.bottom + (alt - m.bottom) * 0.42);
             if (r.top > window.innerHeight * 0.96 || r.bottom < 0) return;
             itens.forEach(function (li) { if (li.getBoundingClientRect().top <= linha) id = li.getAttribute('data-parada'); });
             id = id || itens[0].getAttribute('data-parada');

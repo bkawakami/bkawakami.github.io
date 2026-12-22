@@ -204,12 +204,14 @@
 
         var close = function () {
             menu.classList.remove('is-open');
+            document.documentElement.classList.remove('menu-aberto');
             toggle.setAttribute('aria-expanded', 'false');
             toggle.setAttribute('aria-label', 'Abrir menu');
         };
 
         toggle.addEventListener('click', function () {
             var open = menu.classList.toggle('is-open');
+            document.documentElement.classList.toggle('menu-aberto', open);
             toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
             toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
         });

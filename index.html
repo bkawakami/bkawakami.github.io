@@ -7,13 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
 
-    <!-- Google Tag Manager -->
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PF3KBFBG"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-    </script>
+    <!-- Google Tag Manager, Google Analytics e Google Tradutor só carregam depois do "sim"
+         de quem visita: tudo passa pelo consentimento.js. Não cole tags do Google aqui. -->
+    <script src="consentimento.js" defer></script>
 
     <!--
         CACHE DESABILITADO
@@ -74,11 +70,10 @@
     }
     </script>
 
-    <!-- Fontes e CSS. A fonte de pixel é a Geist Pixel (licença OFL, em /fontes). -->
+    <!-- Fontes e CSS. Inter e Geist Pixel (licença OFL) saem de /fontes: pedir ao Google
+         Fonts entregaria a ele o IP de cada visita. -->
+    <link rel="preload" href="fontes/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fontes/geist-pixel-square.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="main.css" />
 
     <!-- Marca o documento como "JS ativo" antes da primeira pintura: os reveals de
@@ -118,6 +113,7 @@
                     <a href="#mapa" id="nav-lamps" aria-label="Lanternas acesas no mapa"><i></i><i></i><i></i><i></i><i></i><i></i></a>
                 </li>
                 <li class="nav-lang">
+                    <button type="button" class="traduzir" data-cookies="traducao" aria-haspopup="dialog" hidden><span>Traduzir</span></button>
                     <div id="google_translate_element"></div>
                 </li>
             </ul>
@@ -768,6 +764,10 @@
                         <textarea class="form-control" id="form-mensagem" name="mensagem" rows="5" required></textarea>
                     </div>
                     <button type="submit" class="btn btn--solid btn--block" data-magnetic>Enviar mensagem</button>
+                    <p class="form-nota">
+                        Uso o que você escrever aqui só para responder. O envio passa pelo Formspree, nos Estados
+                        Unidos. <a href="privacidade.html#formulario">Como trato seus dados</a>
+                    </p>
                 </form>
             </div>
         </div>
@@ -783,6 +783,8 @@
             <span class="footer-links">
                 <a href="https://www.linkedin.com/in/bruno-akio-kawakami/" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="mailto:bru.kawakami@gmail.com">E-mail</a>
+                <a href="privacidade.html">Privacidade</a>
+                <button type="button" data-cookies="preferencias" aria-haspopup="dialog" aria-label="Preferências de cookies">Cookies</button>
                 <button type="button" class="footer-triforce" data-zelda-summon="É um segredo para todo mundo."
                     title="É um segredo para todo mundo." aria-label="É um segredo para todo mundo.">
                     <svg viewBox="0 0 20 17.32" aria-hidden="true">
@@ -797,20 +799,25 @@
     <script src="main.js"></script>
     <script src="rio.js" defer></script>
 
-    <!-- Google Translate -->
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'pt',
-                includedLanguages: 'en,es,fr,it',
-                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
-            }, 'google_translate_element');
-        }
+    <!-- BrunoBot: o widget injeta o próprio botão flutuante (canto inferior direito).
+         Mesmo fechado, ele deixa uma caixa invisível de uns 380×590px nesse canto, que engole os
+         cliques do rodapé (inclusive "Cookies") e do formulário. O conserto definitivo é no CSS do
+         widget (.ordw-container); até lá, a regra entra junto quando ele cria o shadow root. -->
+    <script>
+        (function () {
+            var original = Element.prototype.attachShadow;
+            Element.prototype.attachShadow = function () {
+                var raiz = original.apply(this, arguments);
+                if (this.id === 'ai-forge-widget') {
+                    Element.prototype.attachShadow = original;
+                    var estilo = document.createElement('style');
+                    estilo.textContent = '.ordw-container{pointer-events:none}.ordw-btn,.ordw-panel{pointer-events:auto}';
+                    raiz.appendChild(estilo);
+                }
+                return raiz;
+            };
+        })();
     </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
-    </script>
-
-    <!-- BrunoBot: o widget injeta o próprio botão flutuante (canto inferior direito) -->
     <script src="https://ordinator-ai-forge-638938248339.southamerica-east1.run.app/widget/agent/agente-brunobot.js"
         async></script>
 </body>

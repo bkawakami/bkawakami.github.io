@@ -11,9 +11,7 @@
     <!-- Caminhos absolutos: esta página responde em qualquer URL que não exista -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/main.css" />
     <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -21,7 +19,14 @@
 <body>
     <nav class="site-nav">
         <div class="nav-inner">
-            <a class="nav-logo mono" href="/">BK<span class="nav-logo-cursor">_</span></a>
+            <a class="nav-logo" href="/">
+                <svg class="nav-mark" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true">
+                    <path d="M1 1h2v6H1zM0 7h2v3H0z" />
+                    <path d="M5 2h2v6H5z" />
+                    <path d="M9 0h2v11H9z" />
+                </svg>
+                <span>Bruno Kawakami</span>
+            </a>
         </div>
     </nav>
 
@@ -29,11 +34,11 @@
         <div class="container">
             <div class="lost-inner">
                 <canvas class="lost-link" data-zelda-lost width="16" height="16" aria-hidden="true"></canvas>
-                <div class="section-badge mono">// Erro 404 — Lost Woods</div>
+                <p class="lost-code px">Erro 404, Lost Woods</p>
                 <h1 class="lost-title">Você se perdeu na floresta.</h1>
                 <p class="lost-text">
                     A página que você procura não existe. Como na Lost Woods, seguir sem rumo só leva de volta
-                    ao mesmo lugar — o caminho certo é por aqui.
+                    ao mesmo lugar. O caminho certo é por aqui.
                 </p>
                 <a class="btn btn--solid" href="/">Voltar ao início</a>
             </div>
